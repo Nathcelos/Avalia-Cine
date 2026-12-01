@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+
+<html xmlns="w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Filmes - AvaliaCine</title>
+        <meta charset="UTF-8">
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <link rel="stylesheet" th:href="@{/css/style.css}">
+    </head>
+    <body>
+
+        <div class="container">
+            
+            <header th:insert="navbar.html :: nav"></header>
+
+            <h1>Filmes Cadastrados</h1>
+            
+            <table>
+                
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Título</th>
+                        <th>Sinopse</th>
+                        <th>Gênero</th>
+                        <th>Ano de Lançamento</th>
+                        <th>Detalhes</th>
+                    </tr>
+                </thead>
+                
+                <tbody>
+                    <tr th:each="filme : ${listaFilmes}">
+                        <td th:text="${filme.id}"></td>
+                        <td th:text="${filme.titulo}"></td>
+                        <td th:text="${filme.sinopse}"></td>
+                        <td th:text="${filme.genero}"></td>
+                        <td th:text="${filme.anoLancamento}"></td>
+                        <td><a th:href="@{/detalhesFilme/{id}(id=${filme.id})}">Detalhes</a></td>
+                    </tr>
+                </tbody>
+                
+            </table>
+                
+            </div>
+
+            <div th:if="${listaFilmes.isEmpty()}">
+                <p>Nenhum filme encontrado.</p>
+            </div>
+
+
+    </body>
+</html>

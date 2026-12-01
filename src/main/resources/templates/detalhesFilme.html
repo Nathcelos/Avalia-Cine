@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Detalhes do Filme</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <div class="container">
+        
+        <header th:insert="navbar.html :: nav"></header>
+
+        <h1>Detalhes do Filme</h1>
+
+        <div class="filme-card">
+
+            <h2 th:text="${filme.titulo}"></h2>
+
+            <p>
+                <strong>Sinopse:</strong>
+                <span th:text="${filme.sinopse}"></span>
+            </p>
+
+            <p>
+                <strong>Gênero:</strong>
+                <span th:text="${filme.genero}"></span>
+            </p>
+
+            <p>
+                <strong>Ano de lançamento:</strong>
+                <span th:text="${filme.anoLancamento}"></span>
+            </p>
+
+        </div>
+
+        <hr>
+
+        <h2>Deixe sua análise</h2>
+
+        <form th:action="@{/adicionarAnalise}" th:object="${analise}" method="POST">
+            
+            <input type="hidden" th:field="*{filme}">
+            
+            <p>Análise:
+                <textarea th:field="*{analise}" rows="5" placeholder="O que você achou do filme?" required></textarea>
+            </p>
+            
+            <p>Nota (0 a 10):
+                <input type="number" th:field="*{nota}" min="0" max="10" step="0.5" required />
+            </p>
+            
+            <button type="submit">Enviar análise</button>
+
+        </form>
+
+        <hr>
+
+        <h2>Analises dos usuários</h2>
+
+        <div th:if="${listaAnalises.isEmpty()}">
+            <p>Este filme ainda não possui análises. Seja o primeiro!</p>
+        </div>
+
+        <div th:each="analise : ${listaAnalises}" class="filme-card">
+
+            <p>
+                <strong>Nota:  </strong>
+                <span th:text="${analise.nota}"></span>/10
+            </p>
+
+            <p th:text="${analise.analise}"></p>
+
+        </div>
+    </div>
+
+</body>
+</html>

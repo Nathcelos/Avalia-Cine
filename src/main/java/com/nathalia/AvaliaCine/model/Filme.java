@@ -1,10 +1,13 @@
 
 package com.nathalia.AvaliaCine.model;
 
+import org.springframework.stereotype.Component;
+
 /**
  * Representa um filme cadastrado no sistema AvaliaCine,
  * armazenando suas principais informações.
  */
+@Component
 public class Filme {
     
     // Identificador único do filme
@@ -14,7 +17,7 @@ public class Filme {
     private String titulo;
     private String sinopse;
     private String genero;
-    private int anoLancamento;
+    private Integer anoLancamento;
     
     // Métodos de acesso e alteração dos atributos
     public int getId(){return id;}
@@ -29,7 +32,7 @@ public class Filme {
     public String getGenero() {return genero;}
     public void setGenero(String genero) {this.genero = genero;}
     
-    public int getAnoLancamento() {return anoLancamento;}
-    public void setAnoLancamento(int anoLancamento) {this.anoLancamento = anoLancamento;}
+    public Integer getAnoLancamento() {return anoLancamento;}
+    public void setAnoLancamento(Integer anoLancamento) {this.anoLancamento = anoLancamento;}
     
 }

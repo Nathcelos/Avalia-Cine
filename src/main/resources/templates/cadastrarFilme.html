@@ -1,37 +1,39 @@
 <!DOCTYPE html>
 
-<html xmlns="w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <title>Cadastrar Filme - AvaliaCine</title>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
     <div class="container">
-        
+
         <header th:insert="navbar.html :: nav"></header>
 
         <h1>Cadastrar novo filme</h1>
 
-        <form th:action="@{/cadastrarFilme}" th:object="${filme}" method="POST">
+        <form id="formCriarFilme">
             <div>
-                
-                <p>Id: <input type="text" th:field="*{id}" /> </p>
-                <p>Título: <input type="text" th:field="*{titulo}" /> </p>
-                <p>Sinopse: <input type="text" th:field="*{sinopse}" /> </p>
-                <p>Gênero: <input type="text" th:field="*{genero}" /> </p>
-                <p>Ano de Lançamento: <input type="text" th:field="*{anoLancamento}" /> </p>
-            
+
+                <p>Título: <input type="text" id="titulo" required /></p>
+                <p>Sinopse: <input type="text" id="sinopse" required /></p>
+                <p>Gênero: <input type="text" id="genero" required /></p>
+                <p>Ano de Lançamento: <input type="number" id="anoLancamento" required /></p>
+
             </div>
-            
+
             <button type="submit">Cadastrar</button>
 
         </form>
 
+        <div id="mensagemFilme"></div>
+
     </div>
 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script th:src="@{/js/script.js}"></script>
 </body>
 </html>

@@ -1,23 +1,29 @@
 <!DOCTYPE html>
 
-<html xmlns="w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
+    
     <head>
         <title>AvaliaCine</title>
         <meta charset="UTF-8">
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <link rel="stylesheet" th:href="@{/css/style.css}">
     </head>
-    <body>
-       
-        <header th:insert="navbar.html :: nav"></header>
-        
-        <div class="container">
-        <h1>Tela Inícial</h1>
-        <h2>Bem-vindo(a) ao AvaliaCine </h2>
-        
-        <p>Registe os filmes que você assistiu, compartilhe suas análises e dê suas notas!</p>
 
-        </div>
-        
-    </body>
+<body>
+
+    <header th:insert="navbar.html :: nav"></header>
+
+    <div class="container">
+
+        <h1>Tela Inicial</h1>
+
+        <h2>Bem-vindo(a) ao AvaliaCine!</h2>
+
+        <p>
+            Registre os filmes que você assistiu, compartilhe suas análises
+            e dê suas notas!
+        </p>
+
+    </div>
+
+</body>
 </html>

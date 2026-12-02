@@ -1,17 +1,20 @@
 
 package com.nathalia.AvaliaCine.model;
 
+import org.springframework.stereotype.Component;
+
 /**
  * Representa uma análise de um filme cadastrada no sistema AvaliaCine,
  * armazenando o texto da avaliação e a nota atribuída.
  */
+@Component
 public class Analise {
     
     // Atributos que armazenam os dados da análise
-    int id;
-    String filme;
-    String analise;
-    double nota;
+    private int id;
+    private String filme;
+    private String analise;
+    private Double nota;
     
     // Métodos de acesso e alteração dos atributos
     public int getId() {return id;}
@@ -23,8 +26,8 @@ public class Analise {
     public String getAnalise() {return analise;}
     public void setAnalise(String analise) {this.analise = analise;}
     
-    public double getNota() {return nota;}
-    public void setNota(double nota) {this.nota = nota;}
+    public Double getNota() {return nota;}
+    public void setNota(Double nota) {this.nota = nota;}
     
     
 }
